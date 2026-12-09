@@ -1,0 +1,31 @@
+movie_id,title,genres,overview
+1,The Shawshank Redemption,Drama,"Two imprisoned men bond over years, finding hope and redemption."
+2,The Godfather,Crime|Drama,The aging patriarch of a crime dynasty transfers control to his son.
+3,The Dark Knight,Action|Crime|Drama,A masked hero faces a criminal mastermind threatening a city.
+4,Inception,Action|Sci-Fi|Thriller,A skilled thief enters dreams to steal secrets and plant an idea.
+5,Interstellar,Adventure|Drama|Sci-Fi,Explorers travel through a wormhole to find a future for humanity.
+6,The Matrix,Action|Sci-Fi,A hacker discovers reality is a simulated world controlled by machines.
+7,Titanic,Drama|Romance,A romance develops aboard a doomed ocean liner.
+8,The Notebook,Drama|Romance,A couple's enduring love story is remembered across decades.
+9,Finding Nemo,Animation|Adventure|Comedy,A clownfish crosses the ocean to find his missing son.
+10,Toy Story,Animation|Adventure|Comedy,Toys come to life when humans are not around.
+11,The Lion King,Animation|Adventure|Drama,A young lion prince learns responsibility and courage.
+12,Jurassic Park,Adventure|Sci-Fi|Thriller,Scientists create a theme park populated by cloned dinosaurs.
+13,Avengers: Endgame,Action|Adventure|Sci-Fi,Heroes unite to reverse a devastating universal catastrophe.
+14,Spider-Man: Into the Spider-Verse,Action|Animation|Adventure,A teenager discovers multiple dimensions and meets other heroes.
+15,Parasite,Comedy|Drama|Thriller,A poor family becomes entangled with a wealthy household.
+16,Get Out,Horror|Mystery|Thriller,A young man uncovers disturbing secrets during a visit to his partner's family.
+17,A Quiet Place,Drama|Horror|Sci-Fi,A family survives in silence while dangerous creatures hunt by sound.
+18,La La Land,Comedy|Drama|Music|Romance,An aspiring actor and jazz musician pursue dreams and love in Los Angeles.
+19,Whiplash,Drama|Music,A talented drummer faces an intense instructor at a music conservatory.
+20,Mad Max: Fury Road,Action|Adventure|Sci-Fi,Survivors race across a wasteland in a high-speed battle for freedom.
+21,Coco,Animation|Adventure|Family|Music,A boy visits the land of the dead to learn about his musical family.
+22,Shutter Island,Mystery|Thriller,A detective investigates the disappearance of a patient from an island hospital.
+23,The Grand Budapest Hotel,Adventure|Comedy|Crime,A hotel concierge and lobby boy become involved in a mystery.
+24,Dangal,Action|Drama|Sport,A former wrestler trains his daughters to become competitive wrestlers.
+25,3 Idiots,Comedy|Drama,Three engineering students challenge pressure and expectations in college.
+26,Drishyam,Crime|Drama|Mystery,A family man uses clever planning to protect his family.
+27,Baahubali: The Beginning,Action|Drama,A young man discovers his royal heritage and faces a powerful kingdom.
+28,PK,Comedy|Drama|Fantasy,An alien questions human beliefs and customs after arriving on Earth.
+29,The Social Network,Biography|Drama,A college student creates a social networking platform and faces legal battles.
+30,Edge of Tomorrow,Action|Sci-Fi,A soldier relives the same battle repeatedly while fighting an alien invasion.

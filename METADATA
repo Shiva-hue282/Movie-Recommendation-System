@@ -1,308 +1,254 @@
 Metadata-Version: 2.4
-Name: pandas
-Version: 3.1.2
-Summary: Powerful data structures for data analysis, time series, and statistics
-Author-Email: The Pandas Development Team <pandas-dev@python.org>
+Name: scikit-learn
+Version: 1.9.1
+Summary: A set of python modules for machine learning and data mining
+Maintainer-Email: scikit-learn developers <scikit-learn@python.org>
 License-Expression: BSD-3-Clause
-License-File: LICENSE
-License-File: LICENSES/BOTTLENECK_LICENCE
-License-File: LICENSES/DATEUTIL_LICENSE
-License-File: LICENSES/HAVEN_LICENSE
-License-File: LICENSES/HAVEN_MIT
-License-File: LICENSES/KLIB_LICENSE
-License-File: LICENSES/MUSL_LICENSE
-License-File: LICENSES/NUMPY_LICENSE
-License-File: LICENSES/PACKAGING_LICENSE
-License-File: LICENSES/PSF_LICENSE
-License-File: LICENSES/PYPERCLIP_LICENSE
-License-File: LICENSES/PYUPGRADE_LICENSE
-License-File: LICENSES/SAS7BDAT_LICENSE
-License-File: LICENSES/STATSBASE_JL_LICENSE
-License-File: LICENSES/ULTRAJSON_LICENSE
-License-File: LICENSES/XSIMD_LICENSE
-License-File: subprojects/fast_float-8.2.10/LICENSE-APACHE
-License-File: subprojects/fast_float-8.2.10/LICENSE-BOOST
-License-File: subprojects/fast_float-8.2.10/LICENSE-MIT
-Classifier: Development Status :: 5 - Production/Stable
-Classifier: Environment :: Console
+License-File: COPYING
 Classifier: Intended Audience :: Science/Research
-Classifier: Operating System :: OS Independent
-Classifier: Programming Language :: Cython
+Classifier: Intended Audience :: Developers
+Classifier: Programming Language :: C
 Classifier: Programming Language :: Python
+Classifier: Topic :: Software Development
+Classifier: Topic :: Scientific/Engineering
+Classifier: Development Status :: 5 - Production/Stable
+Classifier: Operating System :: Microsoft :: Windows
+Classifier: Operating System :: POSIX
+Classifier: Operating System :: Unix
+Classifier: Operating System :: MacOS
 Classifier: Programming Language :: Python :: 3
-Classifier: Programming Language :: Python :: 3 :: Only
 Classifier: Programming Language :: Python :: 3.11
 Classifier: Programming Language :: Python :: 3.12
 Classifier: Programming Language :: Python :: 3.13
 Classifier: Programming Language :: Python :: 3.14
-Classifier: Programming Language :: Python :: 3.15
-Classifier: Topic :: Scientific/Engineering
-Project-URL: homepage, https://pandas.pydata.org
-Project-URL: source, https://github.com/pandas-dev/pandas
-Project-URL: documentation, https://pandas.pydata.org/docs/
-Project-URL: changelog, https://pandas.pydata.org/docs/whatsnew/index.html
-Project-URL: issues, https://github.com/pandas-dev/pandas/issues
-Project-URL: funding, https://opencollective.com/pandas
+Classifier: Programming Language :: Python :: Implementation :: CPython
+Project-URL: homepage, https://scikit-learn.org
+Project-URL: source, https://github.com/scikit-learn/scikit-learn
+Project-URL: download, https://pypi.org/project/scikit-learn/#files
+Project-URL: tracker, https://github.com/scikit-learn/scikit-learn/issues
+Project-URL: release notes, https://scikit-learn.org/stable/whats_new
 Requires-Python: >=3.11
-Requires-Dist: numpy>=2.0.2; python_version < "3.14"
-Requires-Dist: numpy>=2.3.3; python_version >= "3.14"
-Requires-Dist: python-dateutil>=2.9.0
-Requires-Dist: tzdata; sys_platform == "win32"
-Requires-Dist: tzdata; sys_platform == "emscripten"
-Provides-Extra: test
-Requires-Dist: pytest>=8.3.4; extra == "test"
-Requires-Dist: pytest-xdist>=3.6.1; extra == "test"
-Provides-Extra: pyarrow
-Requires-Dist: pyarrow>=16.0.0; extra == "pyarrow"
-Provides-Extra: performance
-Requires-Dist: bottleneck>=1.5.0; extra == "performance"
-Requires-Dist: numba>=0.61.2; extra == "performance"
-Requires-Dist: numexpr!=2.14.1,>=2.11.0; extra == "performance"
-Provides-Extra: computation
-Requires-Dist: scipy>=1.16.1; extra == "computation"
-Requires-Dist: xarray>=2025.7.1; extra == "computation"
-Provides-Extra: fss
-Requires-Dist: fsspec>=2025.7.0; extra == "fss"
-Provides-Extra: aws
-Requires-Dist: s3fs>=2025.7.0; extra == "aws"
-Provides-Extra: gcp
-Requires-Dist: gcsfs>=2025.7.0; extra == "gcp"
-Provides-Extra: excel
-Requires-Dist: odfpy>=1.4.1; extra == "excel"
-Requires-Dist: openpyxl>=3.1.5; extra == "excel"
-Requires-Dist: python-calamine>=0.4.0; extra == "excel"
-Requires-Dist: pyxlsb>=1.0.10; extra == "excel"
-Requires-Dist: xlrd>=2.0.2; extra == "excel"
-Requires-Dist: xlsxwriter>=3.2.5; extra == "excel"
-Provides-Extra: parquet
-Requires-Dist: pandas[pyarrow]; extra == "parquet"
-Provides-Extra: feather
-Requires-Dist: pandas[pyarrow]; extra == "feather"
-Provides-Extra: iceberg
-Requires-Dist: pyiceberg>=0.9.1; extra == "iceberg"
-Provides-Extra: hdf5
-Requires-Dist: tables>=3.10.2; extra == "hdf5"
-Provides-Extra: spss
-Requires-Dist: pyreadstat>=1.3.0; extra == "spss"
-Provides-Extra: postgresql
-Requires-Dist: SQLAlchemy>=2.0.42; extra == "postgresql"
-Requires-Dist: psycopg2>=2.9.10; extra == "postgresql"
-Requires-Dist: adbc-driver-postgresql>=1.7.0; extra == "postgresql"
-Provides-Extra: mysql
-Requires-Dist: SQLAlchemy>=2.0.42; extra == "mysql"
-Requires-Dist: pymysql>=1.1.1; extra == "mysql"
-Provides-Extra: sql-other
-Requires-Dist: SQLAlchemy>=2.0.42; extra == "sql-other"
-Requires-Dist: adbc-driver-postgresql>=1.7.0; extra == "sql-other"
-Requires-Dist: adbc-driver-sqlite>=1.7.0; extra == "sql-other"
-Provides-Extra: html
-Requires-Dist: beautifulsoup4>=4.13.4; extra == "html"
-Requires-Dist: html5lib>=1.1; extra == "html"
-Requires-Dist: lxml>=6.0.0; extra == "html"
-Provides-Extra: xml
-Requires-Dist: lxml>=6.0.0; extra == "xml"
-Provides-Extra: plot
-Requires-Dist: matplotlib>=3.10.5; extra == "plot"
-Provides-Extra: output-formatting
-Requires-Dist: jinja2>=3.1.6; extra == "output-formatting"
-Requires-Dist: tabulate>=0.9.0; extra == "output-formatting"
-Provides-Extra: clipboard
-Requires-Dist: PyQt5>=5.15.11; extra == "clipboard"
-Requires-Dist: qtpy>=2.4.3; extra == "clipboard"
-Provides-Extra: compression
-Requires-Dist: zstandard>=0.23.0; extra == "compression"
-Provides-Extra: timezone
-Requires-Dist: pytz>=2020.1; extra == "timezone"
-Provides-Extra: all
-Requires-Dist: pandas[aws,clipboard,compression,computation,excel,feather,fss,gcp,hdf5,html,iceberg,mysql,output-formatting,parquet,performance,plot,postgresql,pyarrow,spss,sql-other,test,timezone,xml]; extra == "all"
-Requires-Dist: fastparquet>=2024.11.0; extra == "all"
-Description-Content-Type: text/markdown
+Requires-Dist: numpy>=1.24.1
+Requires-Dist: scipy>=1.10.0
+Requires-Dist: joblib>=1.4.0
+Requires-Dist: narwhals>=2.0.1
+Requires-Dist: threadpoolctl>=3.5.0
+Description-Content-Type: text/x-rst
 
-<picture align="center">
-  <source media="(prefers-color-scheme: dark)" srcset="https://pandas.pydata.org/static/img/pandas_white.svg">
-  <img alt="Pandas Logo" src="https://pandas.pydata.org/static/img/pandas.svg">
-</picture>
+.. -*- mode: rst -*-
 
------------------
-
-# pandas: A Powerful Python Data Analysis Toolkit
-
-| | |
-| --- | --- |
-| Testing | [![CI - Test](https://github.com/pandas-dev/pandas/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/pandas-dev/pandas/actions/workflows/unit-tests.yml) [![Coverage](https://codecov.io/github/pandas-dev/pandas/coverage.svg?branch=main)](https://codecov.io/gh/pandas-dev/pandas) |
-| Package | [![PyPI Latest Release](https://img.shields.io/pypi/v/pandas.svg)](https://pypi.org/project/pandas/) [![PyPI Downloads](https://img.shields.io/pypi/dm/pandas.svg?label=PyPI%20downloads)](https://pypi.org/project/pandas/) [![Conda Latest Release](https://anaconda.org/conda-forge/pandas/badges/version.svg)](https://anaconda.org/conda-forge/pandas) [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/pandas.svg?label=Conda%20downloads)](https://anaconda.org/conda-forge/pandas) |
-| Meta | [![Powered by NumFOCUS](https://img.shields.io/badge/powered%20by-NumFOCUS-orange.svg?style=flat&colorA=E1523D&colorB=007D8A)](https://numfocus.org) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3509134.svg)](https://doi.org/10.5281/zenodo.3509134) [![License - BSD 3-Clause](https://img.shields.io/pypi/l/pandas.svg)](https://github.com/pandas-dev/pandas/blob/main/LICENSE) [![Slack](https://img.shields.io/badge/join_Slack-information-brightgreen.svg?logo=slack)](https://pandas.pydata.org/docs/dev/development/community.html?highlight=slack#community-slack) [![LFX Health Score](https://insights.linuxfoundation.org/api/badge/health-score?project=pandas-dev-pandas)](https://insights.linuxfoundation.org/project/pandas-dev-pandas) |
+|GitHubActions| |Codecov| |CircleCI| |Nightly wheels| |Ruff| |PythonVersion| |PyPI| |DOI| |Benchmark|
 
 
-## What is it?
+.. |GitHubActions| image:: https://github.com/scikit-learn/scikit-learn/actions/workflows/unit-tests.yml/badge.svg?
+   :target: https://github.com/scikit-learn/scikit-learn/actions/workflows/unit-tests.yml?query=branch%3Amain
 
-**pandas** is a Python package that provides fast, flexible, and expressive data
-structures designed to make working with "relational" or "labeled" data both
-easy and intuitive. It aims to be the fundamental high-level building block for
-doing practical, **real-world** data analysis in Python. Additionally, it has
-the broader goal of becoming **the most powerful and flexible open-source data
-analysis/manipulation tool available in any language**. It is already well on
-its way towards this goal.
+.. |CircleCI| image:: https://circleci.com/gh/scikit-learn/scikit-learn/tree/main.svg?style=shield
+   :target: https://circleci.com/gh/scikit-learn/scikit-learn
 
-## Table of Contents
+.. |Codecov| image:: https://codecov.io/gh/scikit-learn/scikit-learn/branch/main/graph/badge.svg?token=Pk8G9gg3y9
+   :target: https://codecov.io/gh/scikit-learn/scikit-learn
 
-- [Main Features](#main-features)
-- [Where to get it](#where-to-get-it)
-- [Dependencies](#dependencies)
-- [Installation from sources](#installation-from-sources)
-- [License](#license)
-- [Documentation](#documentation)
-- [Background](#background)
-- [Getting Help](#getting-help)
-- [Discussion and Development](#discussion-and-development)
-- [Contributing to pandas](#contributing-to-pandas)
+.. |Nightly wheels| image:: https://github.com/scikit-learn/scikit-learn/actions/workflows/wheels.yml/badge.svg?event=schedule
+   :target: https://github.com/scikit-learn/scikit-learn/actions?query=workflow%3A%22Wheel+builder%22+event%3Aschedule
 
-## Main Features
-Here are just a few of the things that pandas does well:
+.. |Ruff| image:: https://img.shields.io/badge/code%20style-ruff-000000.svg?
+   :target: https://github.com/astral-sh/ruff
 
-  - Easy handling of [**missing data**][missing-data] (represented as
-    `NaN`, `NA`, or `NaT`) in floating point as well as non-floating point data
-  - Size mutability: columns can be [**inserted and
-    deleted**][insertion-deletion] from DataFrame and higher dimensional
-    objects
-  - Automatic and explicit [**data alignment**][alignment]: objects can
-    be explicitly aligned to a set of labels, or the user can simply
-    ignore the labels and let `Series`, `DataFrame`, etc. automatically
-    align the data for you in computations
-  - Powerful, flexible [**group by**][groupby] functionality to perform
-    split-apply-combine operations on data sets, for both aggregating
-    and transforming data
-  - Make it [**easy to convert**][conversion] ragged,
-    differently-indexed data in other Python and NumPy data structures
-    into DataFrame objects
-  - Intelligent label-based [**slicing**][slicing], [**fancy
-    indexing**][fancy-indexing], and [**subsetting**][subsetting] of
-    large data sets
-  - Intuitive [**merging**][merging] and [**joining**][joining] data
-    sets
-  - Flexible [**reshaping**][reshape] and [**pivoting**][pivot-table] of
-    data sets
-  - [**Hierarchical**][mi] labeling of axes (possible to have multiple
-    labels per tick)
-  - Robust I/O tools for loading data from [**flat files**][flat-files]
-    (CSV and delimited), [**Excel files**][excel], [**databases**][db],
-    and saving/loading data from the ultrafast [**HDF5 format**][hdfstore]
-  - [**Time series**][timeseries]-specific functionality: date range
-    generation and frequency conversion, moving window statistics,
-    date shifting and lagging
+.. |PythonVersion| image:: https://img.shields.io/pypi/pyversions/scikit-learn.svg?
+   :target: https://pypi.org/project/scikit-learn/
 
+.. |PyPI| image:: https://img.shields.io/pypi/v/scikit-learn
+   :target: https://pypi.org/project/scikit-learn
 
-   [missing-data]: https://pandas.pydata.org/pandas-docs/stable/user_guide/missing_data.html
-   [insertion-deletion]: https://pandas.pydata.org/pandas-docs/stable/user_guide/dsintro.html#column-selection-addition-deletion
-   [alignment]: https://pandas.pydata.org/pandas-docs/stable/user_guide/dsintro.html?highlight=alignment#intro-to-data-structures
-   [groupby]: https://pandas.pydata.org/pandas-docs/stable/user_guide/groupby.html#group-by-split-apply-combine
-   [conversion]: https://pandas.pydata.org/pandas-docs/stable/user_guide/dsintro.html#dataframe
-   [slicing]: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#slicing-ranges
-   [fancy-indexing]: https://pandas.pydata.org/pandas-docs/stable/user_guide/advanced.html#advanced
-   [subsetting]: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#boolean-indexing
-   [merging]: https://pandas.pydata.org/pandas-docs/stable/user_guide/merging.html#database-style-dataframe-or-named-series-joining-merging
-   [joining]: https://pandas.pydata.org/pandas-docs/stable/user_guide/merging.html#joining-on-index
-   [reshape]: https://pandas.pydata.org/pandas-docs/stable/user_guide/reshaping.html
-   [pivot-table]: https://pandas.pydata.org/pandas-docs/stable/user_guide/reshaping.html
-   [mi]: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#hierarchical-indexing-multiindex
-   [flat-files]: https://pandas.pydata.org/pandas-docs/stable/user_guide/io.html#csv-text-files
-   [excel]: https://pandas.pydata.org/pandas-docs/stable/user_guide/io.html#excel-files
-   [db]: https://pandas.pydata.org/pandas-docs/stable/user_guide/io.html#sql-queries
-   [hdfstore]: https://pandas.pydata.org/pandas-docs/stable/user_guide/io.html#hdf5-pytables
-   [timeseries]: https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#time-series-date-functionality
+.. |DOI| image:: https://zenodo.org/badge/DOI/10.5281/zenodo.17880109.svg?
+   :target: https://zenodo.org/badge/latestdoi/21369/scikit-learn/scikit-learn
 
-## Where to get it
-The source code is currently hosted on GitHub at:
-https://github.com/pandas-dev/pandas
+.. |Benchmark| image:: https://img.shields.io/badge/Benchmarked%20by-asv-blue
+   :target: https://scikit-learn.org/scikit-learn-benchmarks
 
-Binary installers for the latest released version are available at the [Python
-Package Index (PyPI)](https://pypi.org/project/pandas) and on [Conda](https://anaconda.org/conda-forge/pandas).
+.. |PythonMinVersion| replace:: 3.11
+.. |NumPyMinVersion| replace:: 1.24.1
+.. |SciPyMinVersion| replace:: 1.10.0
+.. |JoblibMinVersion| replace:: 1.4.0
+.. |NarwhalsMinVersion| replace:: 2.0.1
+.. |ThreadpoolctlMinVersion| replace:: 3.5.0
+.. |MatplotlibMinVersion| replace:: 3.6.1
+.. |Scikit-ImageMinVersion| replace:: 0.22.0
+.. |PandasMinVersion| replace:: 1.5.0
+.. |SeabornMinVersion| replace:: 0.13.0
+.. |PytestMinVersion| replace:: 7.1.2
+.. |PlotlyMinVersion| replace:: 5.22.0
 
-```sh
-# conda
-conda install -c conda-forge pandas
-```
+.. image:: https://raw.githubusercontent.com/scikit-learn/scikit-learn/main/doc/logos/scikit-learn-logo.png
+  :target: https://scikit-learn.org/
 
-```sh
-# or PyPI
-pip install pandas
-```
+**scikit-learn** is a Python module for machine learning built on top of
+SciPy and is distributed under the 3-Clause BSD license.
 
-The list of changes to pandas between each release can be found
-[here](https://pandas.pydata.org/pandas-docs/stable/whatsnew/index.html). For full
-details, see the commit logs at https://github.com/pandas-dev/pandas.
+The project was started in 2007 by David Cournapeau as a Google Summer
+of Code project, and since then many volunteers have contributed. See
+the `About us <https://scikit-learn.org/dev/about.html#authors>`__ page
+for a list of core contributors.
 
-## Dependencies
-- [NumPy - Adds support for large, multi-dimensional arrays, matrices and high-level mathematical functions to operate on these arrays](https://www.numpy.org)
-- [python-dateutil - Provides powerful extensions to the standard datetime module](https://dateutil.readthedocs.io/en/stable/index.html)
-- [tzdata - Provides an IANA time zone database](https://tzdata.python.org) (Only required on Windows/Emscripten)
+It is currently maintained by a community of contributors, with volunteers but also `support from several
+organisations <https://scikit-learn.org/dev/institutional_support.html>`__.
 
-See the [full installation instructions](https://pandas.pydata.org/pandas-docs/stable/install.html#dependencies) for minimum supported versions of required, recommended and optional dependencies.
+Website: https://scikit-learn.org
 
-## Installation from sources
-To install pandas from source you need [Cython](https://cython.org/) in addition to the normal
-dependencies above. Cython can be installed from PyPI:
+Installation
+------------
 
-```sh
-pip install cython
-```
+Dependencies
+~~~~~~~~~~~~
 
-In the `pandas` directory (same one where you found this file after
-cloning the git repo), execute:
+scikit-learn requires:
 
-```sh
-pip install .
-```
+- Python (>= |PythonMinVersion|)
+- NumPy (>= |NumPyMinVersion|)
+- SciPy (>= |SciPyMinVersion|)
+- Narwhals (>= |NarwhalsMinVersion|)
+- joblib (>= |JoblibMinVersion|)
+- threadpoolctl (>= |ThreadpoolctlMinVersion|)
 
-or for installing in [development mode](https://pip.pypa.io/en/latest/cli/pip_install/#install-editable):
+=======
+
+Scikit-learn plotting capabilities (i.e., functions start with ``plot_`` and
+classes end with ``Display``) require Matplotlib (>= |MatplotlibMinVersion|).
+For running the examples Matplotlib >= |MatplotlibMinVersion| is required.
+A few examples require scikit-image >= |Scikit-ImageMinVersion|, a few examples
+require pandas >= |PandasMinVersion|, some examples require seaborn >=
+|SeabornMinVersion| and Plotly >= |PlotlyMinVersion|.
+
+User installation
+~~~~~~~~~~~~~~~~~
+
+If you already have a working installation of NumPy and SciPy,
+the easiest way to install scikit-learn is using ``pip``::
+
+    pip install -U scikit-learn
+
+or ``conda``::
+
+    conda install -c conda-forge scikit-learn
+
+The documentation includes more detailed `installation instructions <https://scikit-learn.org/stable/install.html>`_.
 
 
-```sh
-python -m pip install -ve . --no-build-isolation --config-settings editable-verbose=true
-```
+Changelog
+---------
 
-See the full instructions for [installing from source](https://pandas.pydata.org/docs/dev/development/contributing_environment.html).
+See the `changelog <https://scikit-learn.org/dev/whats_new.html>`__
+for a history of notable changes to scikit-learn.
 
-## License
-[BSD 3](LICENSE)
+Development
+-----------
 
-## Documentation
-The official documentation is hosted on [PyData.org](https://pandas.pydata.org/pandas-docs/stable/).
+We welcome new contributors of all experience levels. The scikit-learn
+community goals are to be helpful, welcoming, and effective. The
+`Development Guide <https://scikit-learn.org/stable/developers/index.html>`_
+has detailed information about contributing code, documentation, tests, and
+more. We've included some basic information in this README.
 
-## Background
-Work on ``pandas`` started at [AQR](https://www.aqr.com/) (a quantitative hedge fund) in 2008 and
-has been under active development since then.
+Important links
+~~~~~~~~~~~~~~~
 
-## Getting Help
+- Official source code repo: https://github.com/scikit-learn/scikit-learn
+- Download releases: https://pypi.org/project/scikit-learn/
+- Issue tracker: https://github.com/scikit-learn/scikit-learn/issues
 
-For usage questions, the best place to go to is [Stack Overflow](https://stackoverflow.com/questions/tagged/pandas).
-Further, general questions and discussions can also take place on the [pydata mailing list](https://groups.google.com/forum/?fromgroups#!forum/pydata).
+Source code
+~~~~~~~~~~~
 
-## Discussion and Development
-Most development discussions take place on GitHub in this repo, via the [GitHub issue tracker](https://github.com/pandas-dev/pandas/issues).
+You can check the latest sources with the command::
 
-Further, the [pandas-dev mailing list](https://mail.python.org/mailman/listinfo/pandas-dev) can also be used for specialized discussions or design issues, and a [Slack channel](https://pandas.pydata.org/docs/dev/development/community.html?highlight=slack#community-slack) is available for quick development related questions.
+    git clone https://github.com/scikit-learn/scikit-learn.git
 
-There are also frequent [community meetings](https://pandas.pydata.org/docs/dev/development/community.html#community-meeting) for project maintainers open to the community as well as monthly [new contributor meetings](https://pandas.pydata.org/docs/dev/development/community.html#new-contributor-meeting) to help support new contributors.
+Contributing
+~~~~~~~~~~~~
 
-Additional information on the communication channels can be found on the [contributor community](https://pandas.pydata.org/docs/development/community.html) page.
+To learn more about making a contribution to scikit-learn, please see our
+`Contributing guide
+<https://scikit-learn.org/dev/developers/contributing.html>`_.
 
-## Contributing to pandas
+Testing
+~~~~~~~
 
-[![Open Source Helpers](https://www.codetriage.com/pandas-dev/pandas/badges/users.svg)](https://www.codetriage.com/pandas-dev/pandas)
+After installation, you can launch the test suite from outside the source
+directory (you will need to have ``pytest`` >= |PytestMinVersion| installed)::
 
-All contributions, bug reports, bug fixes, documentation improvements, enhancements, and ideas are welcome.
+    pytest sklearn
 
-A detailed overview on how to contribute can be found in the **[contributing guide](https://pandas.pydata.org/docs/dev/development/contributing.html)**.
+See the web page https://scikit-learn.org/dev/developers/contributing.html#testing-and-improving-test-coverage
+for more information.
 
-You can also triage issues which may include reproducing bug reports, or asking for vital information such as version numbers or reproduction instructions. If you would like to start triaging issues, one easy way to get started is to [subscribe to pandas on CodeTriage](https://www.codetriage.com/pandas-dev/pandas).
+Random number generation can be controlled during testing by setting the
+``SKLEARN_SEED`` environment variable. See
+https://scikit-learn.org/dev/developers/global_configuration.html#sklearn-seed
+for details.
 
-Or maybe through using pandas you have an idea of your own or are looking for something in the documentation and thinking ‘this can be improved’... you can do something about it!
+Submitting a Pull Request
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Feel free to ask questions on the [mailing list](https://groups.google.com/forum/?fromgroups#!forum/pydata) or on [Slack](https://pandas.pydata.org/docs/dev/development/community.html?highlight=slack#community-slack).
+Before opening a Pull Request, have a look at the
+full Contributing page to make sure your code complies
+with our guidelines: https://scikit-learn.org/stable/developers/index.html
 
-As contributors and maintainers to this project, you are expected to abide by pandas' code of conduct. More information can be found at: [Contributor Code of Conduct](https://github.com/pandas-dev/.github/blob/master/CODE_OF_CONDUCT.md)
+Project History
+---------------
 
-<hr>
+The project was started in 2007 by David Cournapeau as a Google Summer
+of Code project, and since then many volunteers have contributed. See
+the `About us <https://scikit-learn.org/dev/about.html#authors>`__ page
+for a list of core contributors.
 
-[Go to Top](#table-of-contents)
+**Note**: `scikit-learn` was previously referred to as `scikits.learn`.
+
+Help and Support
+----------------
+
+Documentation
+~~~~~~~~~~~~~
+
+- HTML documentation (stable release): https://scikit-learn.org
+- HTML documentation (development version): https://scikit-learn.org/dev/
+- FAQ: https://scikit-learn.org/stable/faq.html
+
+Communication
+~~~~~~~~~~~~~
+
+Main Channels
+^^^^^^^^^^^^^
+
+- **Website**: https://scikit-learn.org
+- **Blog**: https://blog.scikit-learn.org
+- **Mailing list**: https://mail.python.org/mailman/listinfo/scikit-learn
+
+Developer & Support
+^^^^^^^^^^^^^^^^^^^^^^
+
+- **GitHub Discussions**: https://github.com/scikit-learn/scikit-learn/discussions
+- **Stack Overflow**: https://stackoverflow.com/questions/tagged/scikit-learn
+- **Discord**: https://discord.gg/h9qyrK8Jc8
+
+Social Media Platforms
+^^^^^^^^^^^^^^^^^^^^^^
+
+- **LinkedIn**: https://www.linkedin.com/company/scikit-learn
+- **YouTube**: https://www.youtube.com/channel/UCJosFjYm0ZYVUARxuOZqnnw/playlists
+- **Facebook**: https://www.facebook.com/scikitlearnofficial/
+- **Instagram**: https://www.instagram.com/scikitlearnofficial/
+- **TikTok**: https://www.tiktok.com/@scikit.learn
+- **Bluesky**: https://bsky.app/profile/scikit-learn.org
+- **Mastodon**: https://mastodon.social/@sklearn@fosstodon.org
+
+Resources
+^^^^^^^^^
+
+- **Calendar**: https://blog.scikit-learn.org/calendar/
+- **Logos & Branding**: https://github.com/scikit-learn/scikit-learn/tree/main/doc/logos
+
+Citation
+~~~~~~~~
+
+If you use scikit-learn in a scientific publication, we would appreciate citations: https://scikit-learn.org/stable/about.html#citing-scikit-learn

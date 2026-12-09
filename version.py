@@ -1,12 +1,11 @@
 
 """
-Module to expose more detailed version info for the installed `scipy`
+Module to expose more detailed version info for the installed `numpy`
 """
-version = "1.18.1"
+version = "2.5.5"
+__version__ = version
 full_version = version
-short_version = version.split('.dev')[0]
-git_revision = "e4e854eaa8f18d807cd3496028e257e36caa93cc"
-release = 'dev' not in version and '+' not in version
 
-if not release:
-    version = full_version
+git_revision = "afcbc6d21a88a7b59c5bfe115198e24ed51b3dae"
+release = 'dev' not in version and '+' not in version
+short_version = version.split("+")[0]

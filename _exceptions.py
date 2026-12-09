@@ -1,116 +1,57 @@
 from __future__ import annotations
 
-import contextlib
-import inspect
-import os
-import re
-from typing import (
-    TYPE_CHECKING,
-    Any,
-)
-import warnings
-
-if TYPE_CHECKING:
-    from collections.abc import Generator
-    from types import FrameType
+from warnings import warn
 
 
-@contextlib.contextmanager
-def rewrite_exception(old_name: str, new_name: str) -> Generator[None]:
+def find_stacklevel() -> int:
+    """Find the first place in the stack that is not inside narwhals.
+
+    Taken from:
+    https://github.com/pandas-dev/pandas/blob/ab89c53f48df67709a533b6a95ce3d911871a0a8/pandas/util/_exceptions.py#L30-L51
     """
-    Rewrite the message of an exception.
-    """
-    try:
-        yield
-    except Exception as err:
-        if not err.args:
-            raise
-        msg = str(err.args[0])
-        msg = msg.replace(old_name, new_name)
-        args: tuple[Any, ...] = (msg,)
-        if len(err.args) > 1:
-            args = args + err.args[1:]
-        err.args = args
-        raise
+    import inspect
+    from pathlib import Path
 
+    import narwhals as nw
 
-_pkg_dir: str | None = None
-_test_dir: str | None = None
-
-
-def find_stack_level() -> int:
-    """
-    Find the first place in the stack that is not inside pandas
-    (tests notwithstanding).
-    """
-    global _pkg_dir, _test_dir
-    if _pkg_dir is None or _test_dir is None:
-        import pandas as pd
-
-        _pkg_dir = os.path.dirname(pd.__file__) + os.sep
-        _test_dir = os.path.join(_pkg_dir, "tests") + os.sep
-
-    pkg_dir = _pkg_dir
-    test_dir = _test_dir
-    assert pkg_dir is not None
-    assert test_dir is not None
+    pkg_dir = str(Path(nw.__file__).parent)
 
     # https://stackoverflow.com/questions/17407119/python-inspect-stack-is-slow
-    frame: FrameType | None = inspect.currentframe()
+    frame = inspect.currentframe()
+    n = 0
     try:
-        n = 0
         while frame:
-            filename = frame.f_code.co_filename
-            if filename.startswith(pkg_dir) and not filename.startswith(test_dir):
+            fname = inspect.getfile(frame)
+            if fname.startswith(pkg_dir) or (
+                (qualname := getattr(frame.f_code, "co_qualname", None))
+                # ignore @singledispatch wrappers
+                and qualname.startswith("singledispatch.")
+            ):
                 frame = frame.f_back
                 n += 1
-            else:
+            else:  # pragma: no cover
                 break
+        else:  # pragma: no cover
+            pass
     finally:
-        # See note in
-        # https://docs.python.org/3/library/inspect.html#inspect.Traceback
+        # https://docs.python.org/3/library/inspect.html
+        # > Though the cycle detector will catch these, destruction of the frames
+        # > (and local variables) can be made deterministic by removing the cycle
+        # > in a finally clause.
         del frame
     return n
 
 
-@contextlib.contextmanager
-def rewrite_warning(
-    target_message: str,
-    target_category: type[Warning],
-    new_message: str,
-    new_category: type[Warning] | None = None,
-) -> Generator[None]:
-    """
-    Rewrite the message of a warning.
+def issue_deprecation_warning(message: str, _version: str) -> None:  # pragma: no cover
+    """Issue a deprecation warning.
 
-    Parameters
-    ----------
-    target_message : str
-        Warning message to match.
-    target_category : Warning
-        Warning type to match.
-    new_message : str
-        New warning message to emit.
-    new_category : Warning or None, default None
-        New warning type to emit. When None, will be the same as target_category.
+    Arguments:
+        message: The message associated with the warning.
+        _version: Narwhals version when the warning was introduced. Just used for internal
+            bookkeeping.
     """
-    if new_category is None:
-        new_category = target_category
-    with warnings.catch_warnings(record=True) as record:
-        yield
-    if len(record) > 0:
-        match = re.compile(target_message)
-        for warning in record:
-            if warning.category is target_category and re.search(
-                match, str(warning.message)
-            ):
-                category = new_category
-                message: Warning | str = new_message
-            else:
-                category, message = warning.category, warning.message
-            warnings.warn_explicit(
-                message=message,
-                category=category,
-                filename=warning.filename,
-                lineno=warning.lineno,
-            )
+    warn(message=message, category=DeprecationWarning, stacklevel=find_stacklevel())
+
+
+def issue_warning(message: str, category: type[Warning]) -> None:
+    warn(message=message, category=category, stacklevel=find_stacklevel())
